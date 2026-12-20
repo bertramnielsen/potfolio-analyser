@@ -23,7 +23,7 @@ def mean_return(a : aktie):
     return sum(a) / len(a)  
 
 def mr_matrix(aktier: list[aktie]) -> list[float]:
-    return list(map(mean_return, aktier))
+    return np.array(list(map(mean_return, aktier)))
 
 def dev(a : aktie):
     dev_lst = []
@@ -43,5 +43,40 @@ def cov_matrix(aktier: list[aktie]) -> list[list[float]]:
         for b in aktier:
             raekke.append(cov(a, b))
         sigma_lst.append(raekke)
-    return sigma_lst
+    return np.array(sigma_lst)
+
+# Følgende funktioner er "vægt" funktioner
+
+# Denne kode tillader ikke negative vægte / short-selling
+
+def check_weights(w, aktier) -> np.ndarray:
+    """Checker at vægterne er gyldige"""
+    w = np.asarray(w, dtype=float)
+    if w.ndim != 1 or len(w) != len(aktier):
+        raise ValueError(f"Der skal være én vægt pr. aktie: {len(aktier)} aktier, men {len(w)} vægte")
+    if not np.isclose(w.sum(), 1.0):
+        raise ValueError(f"Vægtene skal summere til 1, men summerer til {w.sum():.4f}")
+    if np.any(w < 0):
+        raise ValueError("Negative vægte er ikke tilladt")
+    return w
+
+def even_weight(aktier : list[aktie]) -> np.ndarray:
+    n = len(aktier)
+    if n == 0:
+        raise ValueError ("Portefølgen skal indeholde mindst en aktie")
+    return np.full(n, 1/n)
+
+def normalize_weights(x : list[float]) -> np.ndarray:
+    """Gør en liste vilkårlige positive tal (beløber investeret i hver aktie) om til vægte, der summerer til 1."""
+    x = np.asarray(x, dtype=float)
+    if x.sum() == 0:
+        raise ValueError("Summen må ikke være 0")
+    return x / x.sum()
+
+
+def weights_from_free(fri) -> np.ndarray:
+    """Vægtene skal summere til 1, så du kan kun vælge frit for alle aktier undtagen den sidste. 
+    Den sidste vægt er bestemt af de andre: den får det, der er tilbage."""
+    fri = np.asarray(fri, dtype=float)
+    return np.append(fri, 1 - fri.sum())
 
