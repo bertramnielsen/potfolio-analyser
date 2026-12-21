@@ -1,6 +1,17 @@
 # potfolio-analyser
 Portfolio analysis and Markowitz optimization in Python
 
+## Kør programmet
+
+Kør fra projektets rodmappe (ikke fra `src`):
+
+```bash
+python3 -m src.analysis
+```
+
+Kræver Python 3.10+ og internetadgang. Installér først pakkerne med
+`pip install -r requirements.txt`.
+
 Disclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.
 
 Jeg har valgt at benytte følgende værider for risiko og afkast vurdering.
