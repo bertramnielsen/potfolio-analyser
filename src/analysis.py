@@ -3,6 +3,12 @@ import yfinance as yf
 import numpy as np
 from numpy.typing import ArrayLike
 from scipy.optimize import minimize
+from data import daily_return_1y, ticker_to_name
+
+
+# For at lave analysen men den nuværende portefølje "portfolio_0" indsættest følgende i terminalen
+# python3 analysis.py
+
 
 type aktie = list[float]
 
@@ -47,8 +53,7 @@ def check_weights(w, aktier) -> np.ndarray:
         raise ValueError("Negative vægte er ikke tilladt")
     return w
 
-def even_weight(aktier : list[aktie]) -> np.ndarray:
-    n = len(aktier)
+def even_weight(n : int) -> np.ndarray:
     if n == 0:
         raise ValueError ("Portefølgen skal indeholde mindst en aktie")
     return np.full(n, 1/n)
@@ -59,13 +64,6 @@ def normalize_weights(x : list[float]) -> np.ndarray:
     if x.sum() == 0:
         raise ValueError("Summen må ikke være 0")
     return x / x.sum()
-
-
-def weights_from_free(fri) -> np.ndarray:
-    """Vægtene skal summere til 1, så du kan kun vælge frit for alle aktier undtagen den sidste. 
-    Den sidste vægt er bestemt af de andre: den får det, der er tilbage."""
-    fri = np.asarray(fri, dtype=float)
-    return np.append(fri, 1 - fri.sum())
 
 
 def varians_fra_cov_matrix(w: ArrayLike, sigma: np.ndarray) -> float:
@@ -84,6 +82,7 @@ def expd_return(aktier: list[aktie], w: ArrayLike) -> float:
     w = check_weights(w, aktier)
     return expd_return_fra_mean_return(w, mr_matrix(aktier))
 
+# Nedenstående funktioner minimere varians ved at ændre på vægten af aktierne
 
 def min_var(sigma : np.ndarray) -> np.ndarray:
    n = len(sigma)
@@ -106,3 +105,68 @@ def min_var(sigma : np.ndarray) -> np.ndarray:
 def portfolio_min_var(aktier : list[aktie]) -> np.ndarray:
     sigma = cov_matrix(aktier)
     return min_var(sigma)
+
+
+# Med nedenstående funktion udregnes risiko, forventet afkast, optimal samt nuværende aktievægt for en vilkårlig portefølje.
+# Funktionen tager som input en liste af (string, float)tupler, hvor stringen er ticker symbolet for en vilkårlig aktie hentet fra yahoo finance 
+# og floaten er investeret værdi i den dertilhørende aktie
+# Derudover tager funktionen også en string som input som representerer valutaen. Selve valutaen er som udgangspunkt sat til DKK, men kan ændres hvis det ønskes.
+# Output er en lang string som en slags sammenhængende beskrivende tekst.
+
+def portfolio_analysis(portfolio_zip: list[(str, float)], valuta : str = "DKK") -> str:
+    aktie_ticker = []
+    investment = []
+    for tpl in portfolio_zip:
+        aktie_ticker.append(tpl[0])
+        investment.append(tpl[1])
+    total_investment = str(sum(investment)) + " " + valuta
+    one_year_data = daily_return_1y(aktie_ticker) # daily_return_1y er en funktion fra data.py, og giver som output en liste af floats, som representere procentvis ændring i afkast pr. dag i et år fra dags dato.
+    weight = normalize_weights(investment)
+    weight_zip = ", ".join(
+        f"{ticker}: {weight:.2%}"
+        for ticker, weight in zip(aktie_ticker, weight)
+)
+    optimal_weight = portfolio_min_var(one_year_data)
+    optimal_weight_zip = ", ".join(
+    f"{ticker}: {weight:.2%}"
+    for ticker, weight in zip(aktie_ticker, optimal_weight)
+)
+    e_return = (expd_return(one_year_data, weight) * 252)
+    e_return_label = f"{(e_return):.2%}"
+    return_label = ""
+    if 0.00 < e_return < 0.03:
+        return_label = "very low"
+    elif 0.03 < e_return < 0.06:
+        return_label = "low"
+    elif 0.06 < e_return < 0.10:
+        return_label = "moderate"
+    elif 0.10 < e_return < 0.15:
+        return_label = "high"
+    elif 0.15 < e_return < 0.25:
+        return_label = "very high"
+    elif e_return > 0.25: 
+        return_label = "extremely high"
+    var_daily = varians(one_year_data, weight)
+    vol_annually = (var_daily * 252) ** 0.5
+    risk_label = ""
+    if vol_annually < 0.00:
+        risk_label = "extemly low"
+    elif 0.00 < vol_annually < 0.05:
+        risk_label = "very low"
+    elif 0.05 < vol_annually < 0.10:
+        risk_label = "low"
+    elif 0.10 < vol_annually < 0.20:
+        risk_label = "moderate"
+    elif 0.20 < vol_annually < 0.35:
+        risk_label = "high"
+    elif 0.35 < vol_annually < 0.60:
+        risk_label = "very high"
+    elif 0.60 < vol_annually < 1.0:
+        risk_label = "extremly high"
+    return f"\nDisclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.\n\nYour portfolio consisting of {", ".join(str(ticker_to_name(item)) for item in aktie_ticker)} with total value: {total_investment} has been risk analized.\n\nYour portfolio expected annual return is {e_return_label}, which is classified as {return_label} \nYour annual volatility is {vol_annually:.2%}, and your portfolio risk is {risk_label}.\n\nThe current weight of assets is your portfolio is \n{weight_zip} \n\nThe optimal weight of assets for minimizing risk in your current portfolio is \n{optimal_weight_zip}\n"
+
+
+# Input til funktionen
+portfolio_0 = [("MSFT", 15000), ("AMZN", 20000), ("AAPL", 10000), ("JPM", 5000), ("META", 18000), ("1211.HK", 15000), ("NOVO-B.CO", 20000), ("MRNA", 8000)]
+
+print(portfolio_analysis(portfolio_0))
