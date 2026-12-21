@@ -55,7 +55,7 @@ def check_weights(w, aktier) -> np.ndarray:
 
 def even_weight(n : int) -> np.ndarray:
     if n == 0:
-        raise ValueError ("Portefølgen skal indeholde mindst en aktie")
+        raise ValueError ("Porteføljen skal indeholde mindst en aktie")
     return np.full(n, 1/n)
 
 def normalize_weights(x : list[float]) -> np.ndarray:
@@ -82,7 +82,7 @@ def expd_return(aktier: list[aktie], w: ArrayLike) -> float:
     w = check_weights(w, aktier)
     return expd_return_fra_mean_return(w, mr_matrix(aktier))
 
-# Nedenstående funktioner minimere varians ved at ændre på vægten af aktierne
+# Nedenstående funktioner minimerer varians ved at ændre på vægten af aktierne
 
 def min_var(sigma : np.ndarray) -> np.ndarray:
    n = len(sigma)
