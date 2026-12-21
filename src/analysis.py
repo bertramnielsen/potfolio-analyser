@@ -6,7 +6,7 @@ from scipy.optimize import minimize
 from data import daily_return_1y, ticker_to_name
 
 
-# For at lave analysen men den nuværende portefølje "portfolio_0" indsættest følgende i terminalen
+# For at lave analysen men den nuværende portefølje "portfolio_0" indsættes følgende i terminalen:
 # python3 analysis.py
 
 
@@ -59,7 +59,7 @@ def even_weight(n : int) -> np.ndarray:
     return np.full(n, 1/n)
 
 def normalize_weights(x : list[float]) -> np.ndarray:
-    """Gør en liste vilkårlige positive tal (beløber investeret i hver aktie) om til vægte, der summerer til 1."""
+    """Laver en liste af vilkårlige positive tal (beløb investeret i hver aktie) om til vægte, der summerer til 1."""
     x = np.asarray(x, dtype=float)
     if x.sum() == 0:
         raise ValueError("Summen må ikke være 0")
@@ -108,9 +108,9 @@ def portfolio_min_var(aktier : list[aktie]) -> np.ndarray:
 
 
 # Med nedenstående funktion udregnes risiko, forventet afkast, optimal samt nuværende aktievægt for en vilkårlig portefølje.
-# Funktionen tager som input en liste af (string, float)tupler, hvor stringen er ticker symbolet for en vilkårlig aktie hentet fra yahoo finance 
+# Funktionen tager som input en liste af (string, float)tupler, hvor stringen er tickersymbolet for en vilkårlig aktie hentet fra Yahoo Finance 
 # og floaten er investeret værdi i den dertilhørende aktie
-# Derudover tager funktionen også en string som input som representerer valutaen. Selve valutaen er som udgangspunkt sat til DKK, men kan ændres hvis det ønskes.
+# Derudover tager funktionen også en string som input som repræsenterer valutaen. Selve valutaen er som udgangspunkt sat til DKK, men kan ændres hvis det ønskes.
 # Output er en lang string som en slags sammenhængende beskrivende tekst.
 
 def portfolio_analysis(portfolio_zip: list[(str, float)], valuta : str = "DKK") -> str:
@@ -120,7 +120,7 @@ def portfolio_analysis(portfolio_zip: list[(str, float)], valuta : str = "DKK") 
         aktie_ticker.append(tpl[0])
         investment.append(tpl[1])
     total_investment = str(sum(investment)) + " " + valuta
-    one_year_data = daily_return_1y(aktie_ticker) # daily_return_1y er en funktion fra data.py, og giver som output en liste af floats, som representere procentvis ændring i afkast pr. dag i et år fra dags dato.
+    one_year_data = daily_return_1y(aktie_ticker) # daily_return_1y er en funktion fra data.py og giver som output en liste af floats, som repræsentere procentvis ændring i afkast pr. dag i et år fra dags dato.
     weight = normalize_weights(investment)
     weight_zip = ", ".join(
         f"{ticker}: {weight:.2%}"
@@ -163,7 +163,7 @@ def portfolio_analysis(portfolio_zip: list[(str, float)], valuta : str = "DKK") 
         risk_label = "very high"
     elif 0.60 < vol_annually < 1.0:
         risk_label = "extremly high"
-    return f"\nDisclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.\n\nYour portfolio consisting of {", ".join(str(ticker_to_name(item)) for item in aktie_ticker)} with total value: {total_investment} has been risk analized.\n\nYour portfolio expected annual return is {e_return_label}, which is classified as {return_label} \nYour annual volatility is {vol_annually:.2%}, and your portfolio risk is {risk_label}.\n\nThe current weight of assets is your portfolio is \n{weight_zip} \n\nThe optimal weight of assets for minimizing risk in your current portfolio is \n{optimal_weight_zip}\n"
+    return f"\nDisclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.\n\nYour portfolio's consisting of {", ".join(str(ticker_to_name(item)) for item in aktie_ticker)} with total value: {total_investment} has been risk analized.\n\nYour portfolio's expected annual return is {e_return_label}, which is classified as {return_label} \nYour annual volatility is {vol_annually:.2%}, and your portfolio risk is {risk_label}.\n\nThe current weight of assets in your portfolio is \n{weight_zip} \n\nThe optimal weight of assets for minimizing risk in your current portfolio is \n{optimal_weight_zip}\n"
 
 
 # Input til funktionen
