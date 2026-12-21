@@ -2,6 +2,7 @@ import pandas as pd
 import yfinance as yf
 import numpy as np
 from numpy.typing import ArrayLike
+from scipy.optimize import minimize
 
 type aktie = list[float]
 
@@ -82,3 +83,26 @@ def varians(aktier: list[aktie], w: ArrayLike) -> float:
 def expd_return(aktier: list[aktie], w: ArrayLike) -> float:
     w = check_weights(w, aktier)
     return expd_return_fra_mean_return(w, mr_matrix(aktier))
+
+
+def min_var(sigma : np.ndarray) -> np.ndarray:
+   n = len(sigma)
+   start = even_weight(n)
+   graenser = [(0, 1)]* n
+   krav = [{"type": "eq", "fun": lambda w: np.sum(w) - 1}] # bibetingelsen sum af vægt = 1 <=> sum af vægt -1 = 0
+
+   res = minimize(
+        varians_fra_cov_matrix,
+        start,
+        args=(sigma,),
+        method="SLSQP",
+        bounds=graenser,
+        constraints=krav,
+    )
+   if not res.success:
+        raise RuntimeError(res.message)
+   return res.x
+
+def portfolio_min_var(aktier : list[aktie]) -> np.ndarray:
+    sigma = cov_matrix(aktier)
+    return min_var(sigma)
