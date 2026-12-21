@@ -1,6 +1,7 @@
 import pandas as pd
 import yfinance as yf
 import numpy as np
+from numpy.typing import ArrayLike
 
 
 """def get_prices(tickers: list[str], start: str) -> pd.DataFrame:
@@ -19,16 +20,17 @@ type aktie = list[float]
 a_eks = [11.2, 11.9, 12.8, 15.8, 16.2, 14.3, 13.2, 15.4]
 b_eks = [55.4, 67.8, 52.8, 43.9, 39.3, 44.2, 47.8, 55.6]
 
-def mean_return(a : aktie): 
-    return sum(a) / len(a)  
+def mean_return(aktie : aktie): 
+    return sum(aktie) / len(aktie)  
 
 def mr_matrix(aktier: list[aktie]) -> list[float]:
     return np.array(list(map(mean_return, aktier)))
 
-def dev(a : aktie):
+def dev(aktier : aktie):
     dev_lst = []
-    for t in a:
-        dev_lst.append(t - mean_return(a))
+    m = mean_return(aktier)
+    for t in aktier:
+        dev_lst.append(t - m)
     return dev_lst
 
 def cov(a_0 : aktie, a_1 : aktie) -> float:
@@ -80,3 +82,19 @@ def weights_from_free(fri) -> np.ndarray:
     fri = np.asarray(fri, dtype=float)
     return np.append(fri, 1 - fri.sum())
 
+
+def varians_fra_cov_matrix(w: ArrayLike, sigma: np.ndarray) -> float:
+    w = np.asarray(w, dtype=float)
+    return float(w @ sigma @ w)
+
+def expd_return_fra_mean_return(w: ArrayLike, my: np.ndarray) -> float:
+    w = np.asarray(w, dtype=float)
+    return float(my @ w)
+
+def varians(aktier: list[aktie], w: ArrayLike) -> float:
+    w = check_weights(w, aktier)
+    return varians_fra_cov_matrix(w, cov_matrix(aktier))
+
+def expd_return(aktier: list[aktie], w: ArrayLike) -> float:
+    w = check_weights(w, aktier)
+    return expd_return_fra_mean_return(w, mr_matrix(aktier))
