@@ -36,7 +36,7 @@ Jeg har valgt at benytte følgende værider for risiko- og afkastvurdering.
 
 
 ## Output
-Output for print(portfolio_analysis(portfolio_0)) i terminalen:
+Output for `print(portfolio_analysis(portfolio_0))` i terminalen:
 
 ```
 Disclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.
