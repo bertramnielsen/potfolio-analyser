@@ -1,5 +1,6 @@
 # potfolio-analyser
 Portfolio analysis and Markowitz optimization in Python
+
 Disclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.
 
 ## Kør programmet
@@ -13,7 +14,8 @@ python3 -m src.analysis
 Kræver Python 3.10+ og internetadgang. Installér først pakkerne med
 `pip install -r requirements.txt`.
 
-Jeg har valgt at benytte følgende værider for risiko og afkast vurdering.
+## Risiko- og afkastvurdering
+Jeg har valgt at benytte følgende værider for risiko- og afkastvurdering.
 
 Expectet return
 <0% - Extremly low
@@ -22,7 +24,7 @@ Expectet return
 6–10% - Moderate
 10–15% - High
 15–25% - Very high
->25% - Extremely high
+\>25% - Extremely high
 
 Risk
 0–5% - Very low
@@ -33,6 +35,7 @@ Risk
 60–100% - Extremely high
 
 
+## Output
 Output for print(portfolio_analysis(portfolio_0)) i terminalen:
 
 Disclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.
