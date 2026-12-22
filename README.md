@@ -1,4 +1,4 @@
-# potfolio-analyser
+# Potfolio-analyser
 Portfolio analysis and Markowitz optimization in Python
 
 Disclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.
@@ -17,7 +17,7 @@ Kræver Python 3.10+ og internetadgang. Installér først pakkerne med
 ## Risiko- og afkastvurdering
 Jeg har valgt at benytte følgende værider for risiko- og afkastvurdering.
 
-# Expectet return
+### Expectet return
 <0% - Extremly low
 0–3% - Very low
 3–6% - Low
@@ -26,7 +26,7 @@ Jeg har valgt at benytte følgende værider for risiko- og afkastvurdering.
 15–25% - Very high
 \>25% - Extremely high
 
-# Risk
+### Risk
 0–5% - Very low
 5–10% - Low
 10–20% - Moderate
@@ -38,6 +38,7 @@ Jeg har valgt at benytte følgende værider for risiko- og afkastvurdering.
 ## Output
 Output for print(portfolio_analysis(portfolio_0)) i terminalen:
 
+```bash
 Disclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.
 
 Your portfolio's consisting of Microsoft Corporation, Amazon.com, Inc., Apple Inc., JPMorgan Chase & Co., Meta Platforms, Inc., BYD Company Limited, Novo Nordisk A/S, Moderna, Inc. with total value: 111000 DKK has been risk analized.
@@ -53,3 +54,4 @@ MSFT: 13.99%, AMZN: 13.86%, AAPL: 14.61%, JPM: 14.72%, META: 13.77%, 1211.HK: 14
 
 Which in DKK would be 
 MSFT: 15531.74, AMZN: 15381.70, AAPL: 16212.34, JPM: 16342.25, META: 15286.29, 1211.HK: 16622.96, NOVO-B.CO: 15622.73, MRNA: 0.00
+```
