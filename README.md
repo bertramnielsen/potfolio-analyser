@@ -38,7 +38,7 @@ Jeg har valgt at benytte følgende værider for risiko- og afkastvurdering.
 ## Output
 Output for print(portfolio_analysis(portfolio_0)) i terminalen:
 
-```bash
+```
 Disclaimer: This analysis is based on historical market data and statistical estimates. It is for informational purposes only and should not be considered financial advice or a guarantee of future returns. Actual performance may differ significantly.
 
 Your portfolio's consisting of Microsoft Corporation, Amazon.com, Inc., Apple Inc., JPMorgan Chase & Co., Meta Platforms, Inc., BYD Company Limited, Novo Nordisk A/S, Moderna, Inc. with total value: 111000 DKK has been risk analized.
