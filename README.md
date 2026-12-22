@@ -17,7 +17,7 @@ Kræver Python 3.10+ og internetadgang. Installér først pakkerne med
 ## Risiko- og afkastvurdering
 Jeg har valgt at benytte følgende værider for risiko- og afkastvurdering.
 
-Expectet return
+# Expectet return
 <0% - Extremly low
 0–3% - Very low
 3–6% - Low
@@ -26,7 +26,7 @@ Expectet return
 15–25% - Very high
 \>25% - Extremely high
 
-Risk
+# Risk
 0–5% - Very low
 5–10% - Low
 10–20% - Moderate
