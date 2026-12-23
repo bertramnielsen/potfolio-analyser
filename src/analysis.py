@@ -54,7 +54,7 @@ def check_weights(w, aktier) -> np.ndarray:
     return w
 
 def even_weight(n : int) -> np.ndarray:
-    if n == 0:
+    if n == 0: # n er antallet af aktier i porteføljen
         raise ValueError ("Porteføljen skal indeholde mindst en aktie")
     return np.full(n, 1/n)
 
@@ -64,7 +64,6 @@ def normalize_weights(x : list[float]) -> np.ndarray:
     if x.sum() == 0:
         raise ValueError("Summen må ikke være 0")
     return x / x.sum()
-
 
 def varians_fra_cov_matrix(w: ArrayLike, sigma: np.ndarray) -> float:
     w = np.asarray(w, dtype=float)
@@ -174,5 +173,6 @@ def portfolio_analysis(portfolio_zip: list[(str, float)], valuta : str = "DKK") 
 
 # Input til funktionen
 portfolio_0 = [("MSFT", 15000), ("AMZN", 20000), ("AAPL", 10000), ("JPM", 5000), ("META", 18000), ("1211.HK", 15000), ("NOVO-B.CO", 20000), ("MRNA", 8000)]
+
 
 print(portfolio_analysis(portfolio_0))
